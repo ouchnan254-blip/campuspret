@@ -1,0 +1,6 @@
+$ npx expo export --platform android
+› android bundles (1):
+_expo/static/js/android/entry-....hbc (2.6MB)
+Exported: /tmp/mobile-dist
+$ npm run typecheck   # tsc --noEmit
+(aucune erreur)

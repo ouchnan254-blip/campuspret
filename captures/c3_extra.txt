@@ -1,0 +1,30 @@
+### Retour par un autre étudiant (Yanis)
+POST /loans//return
+HTTP 404
+{
+    "error": {
+        "code": "NOT_FOUND",
+        "message": "Route POST /api/v1/loans//return inconnue"
+    }
+}
+
+### Retour par l'emprunteur (Léa)
+POST /loans//return
+HTTP 404
+{
+    "error": {
+        "code": "NOT_FOUND",
+        "message": "Route POST /api/v1/loans//return inconnue"
+    }
+}
+
+### Ajout d'un objet par un étudiant
+POST /items
+HTTP 403
+{
+    "error": {
+        "code": "FORBIDDEN",
+        "message": "R\u00f4le insuffisant pour cette action"
+    }
+}
+

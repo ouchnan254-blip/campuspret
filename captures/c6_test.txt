@@ -1,0 +1,36 @@
+ RUN  v5.1.0 /home/claude/campuspret/api
+ ✓  integration  tests/integration/api.test.ts > Authentification > refuse un e-mail déjà utilisé (409 EMAIL_TAKEN) 6ms
+ ✓  integration  tests/integration/api.test.ts > Authentification > refuse un mauvais mot de passe (401) 165ms
+ ✓  integration  tests/integration/api.test.ts > Catalogue > GET /items est public, paginé et filtrable 21ms
+ ✓  integration  tests/integration/api.test.ts > Catalogue > GET /items/:id renvoie 404 NOT_FOUND pour un id inconnu 7ms
+ ✓  integration  tests/integration/api.test.ts > Catalogue > POST /items : 401 sans jeton, 403 étudiant, 422 corps invalide, 201 admin 20ms
+ ✓  integration  tests/integration/api.test.ts > Prêts > 201 : un emprunt réussi, échéance à 7 jours 19ms
+ ✓  integration  tests/integration/api.test.ts > Prêts > 409 ITEM_UNAVAILABLE : objet déjà prêté 7ms
+ ✓  integration  tests/integration/api.test.ts > Prêts > 409 LOAN_LIMIT : un troisième prêt est refusé 15ms
+ ✓  integration  tests/integration/api.test.ts > Prêts > un emprunt sans jeton renvoie 401, un objet inconnu 404 7ms
+ ✓  integration  tests/integration/api.test.ts > Prêts > GET /me/loans liste les prêts de l'utilisateur connecté seulement 11ms
+ ✓  integration  tests/integration/api.test.ts > Prêts > 403 : un autre étudiant ne peut pas rendre l'objet 4ms
+ ✓  integration  tests/integration/api.test.ts > Prêts > 200 : l'emprunteur rend l'objet, qui redevient disponible 14ms
+ ✓  integration  tests/integration/api.test.ts > Prêts > deux emprunts simultanés du même objet : un seul réussit 22ms
+ ✓  unit  tests/unit/auth.test.ts > requireAuth > renseigne req.user à partir d'un jeton valide 5ms
+ ✓  unit  tests/unit/auth.test.ts > requireAuth > lève une 401 sans en-tête ou avec un jeton falsifié 2ms
+ ✓  unit  tests/unit/auth.test.ts > requireRole > laisse passer un rôle autorisé 0ms
+ ✓  unit  tests/unit/auth.test.ts > requireRole > lève une 403 pour un étudiant 1ms
+ ✓  unit  tests/unit/schemas.test.ts > itemInputSchema > {"name":"Mac","category":"LAPTOP"} -> valide : true 2ms
+ ✓  unit  tests/unit/schemas.test.ts > itemInputSchema > {"name":"X","category":"LAPTOP"} -> valide : false 1ms
+ ✓  unit  tests/unit/schemas.test.ts > itemInputSchema > {"name":"Casque","category":"VIDEO"} -> valide : false 0ms
+ ✓  unit  tests/unit/schemas.test.ts > itemInputSchema > {"name":"Casque"} -> valide : false 0ms
+ ✓  unit  tests/unit/schemas.test.ts > registerSchema > ignore un rôle ADMIN glissé dans le corps (pas d'affectation de masse) 1ms
+ ✓  unit  tests/unit/rules.test.ts > règle des 2 prêts au plus > avec 0 prêt(s) en cours, canBorrow vaut true 1ms
+ ✓  unit  tests/unit/rules.test.ts > règle des 2 prêts au plus > avec 1 prêt(s) en cours, canBorrow vaut true 0ms
+ ✓  unit  tests/unit/rules.test.ts > règle des 2 prêts au plus > avec 2 prêt(s) en cours, canBorrow vaut false 0ms
+ ✓  unit  tests/unit/rules.test.ts > règle des 2 prêts au plus > avec 3 prêt(s) en cours, canBorrow vaut false 0ms
+ ✓  unit  tests/unit/rules.test.ts > règle des 2 prêts au plus > la limite est bien de 2 0ms
+ ✓  unit  tests/unit/rules.test.ts > durée du prêt > l'échéance tombe 7 jours après le début 0ms
+ ✓  unit  tests/unit/dto.test.ts > DTO > toUserDto retire passwordHash et sérialise la date 2ms
+ ✓  unit  tests/unit/dto.test.ts > DTO > toItemDto : disponible quand aucun prêt n'est en cours 0ms
+ ✓  unit  tests/unit/dto.test.ts > DTO > toItemDto : indisponible quand un prêt est en cours 0ms
+ Test Files  5 passed (5)
+      Tests  31 passed (31)
+   Start at  10:05:40
+   Duration  2.67s (tests 70%, import 19%, transform 10%, worker 1%)

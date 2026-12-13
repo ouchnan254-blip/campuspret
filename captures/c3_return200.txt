@@ -1,0 +1,17 @@
+### Retour par l'emprunteur (Lea)
+POST http://localhost:3000/api/v1/loans/1/return
+HTTP 200
+{
+    "id": 1,
+    "userId": 2,
+    "itemId": 1,
+    "borrowedAt": "2026-12-13T10:05:33.245Z",
+    "dueAt": "2026-12-20T10:05:33.241Z",
+    "returnedAt": "2026-12-13T10:05:33.467Z",
+    "item": {
+        "id": 1,
+        "name": "Ordinateur portable Dell Latitude",
+        "category": "LAPTOP"
+    }
+}
+

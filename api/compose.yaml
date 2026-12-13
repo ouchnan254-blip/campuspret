@@ -1,0 +1,51 @@
+# Pile locale : PostgreSQL 17 + migrations + API CampusPrêt.
+# Lancement : docker compose up -d --build --wait   (variables lues dans .env)
+name: campuspret
+
+# Fragment réutilisé par deux services (ancre YAML).
+x-database-url: &database-url "postgresql://campus:${POSTGRES_PASSWORD:-campus-dev}\
+  @db:5432/campuspret"
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: campus
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-campus-dev}
+      POSTGRES_DB: campuspret
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "${DB_PORT:-5432}:5432" # tests depuis l'hôte ; DB_PORT si 5432 est pris
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U campus -d campuspret"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  migrate: # tâche ponctuelle : migrations puis données de démarrage
+    build:
+      context: .
+      target: build
+    command: ["sh", "-c", "npx prisma migrate deploy && npx prisma db seed"]
+    environment:
+      DATABASE_URL: *database-url
+    depends_on:
+      db:
+        condition: service_healthy # attend une base saine
+
+  api:
+    build: .
+    environment:
+      DATABASE_URL: *database-url
+      JWT_SECRET: ${JWT_SECRET:?définissez JWT_SECRET dans .env}
+      CORS_ORIGINS: http://localhost:5173,http://localhost:8081
+    ports:
+      - "3000:3000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully # attend la fin réussie de migrate
+    restart: unless-stopped
+
+volumes:
+  pgdata:

@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "CampusPrêt",
+    "slug": "campuspret",
+    "scheme": "campuspret",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "plugins": ["expo-router", "expo-secure-store"],
+    "web": { "bundler": "metro" },
+    "experiments": { "typedRoutes": false }
+  }
+}

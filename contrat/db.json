@@ -1,0 +1,10 @@
+{
+  "items": [
+    { "id": "1", "name": "Ordinateur portable Dell Latitude", "category": "LAPTOP", "available": true },
+    { "id": "2", "name": "MacBook Air 13 pouces", "category": "LAPTOP", "available": false },
+    { "id": "3", "name": "Appareil photo Canon EOS 250D", "category": "CAMERA", "available": true },
+    { "id": "4", "name": "Caméra Sony Handycam", "category": "CAMERA", "available": true },
+    { "id": "5", "name": "Microphone Rode NT-USB", "category": "AUDIO", "available": false },
+    { "id": "6", "name": "Enceinte Bluetooth JBL Charge", "category": "AUDIO", "available": true }
+  ]
+}

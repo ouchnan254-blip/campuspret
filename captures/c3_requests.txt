@@ -1,0 +1,44 @@
+### Emprunt reussi (Lea, objet 1)
+POST http://localhost:3000/api/v1/items/1/loans
+HTTP 201
+{
+    "id": 1,
+    "userId": 2,
+    "itemId": 1,
+    "borrowedAt": "2026-12-13T10:05:33.245Z",
+    "dueAt": "2026-12-20T10:05:33.241Z",
+    "returnedAt": null
+}
+
+### Objet deja prete (Yanis, objet 1)
+POST http://localhost:3000/api/v1/items/1/loans
+HTTP 409
+{
+    "error": {
+        "code": "ITEM_UNAVAILABLE",
+        "message": "Cet objet n'est pas disponible"
+    }
+}
+
+### Deuxieme pret de Lea (objet 2)
+POST http://localhost:3000/api/v1/items/2/loans
+HTTP 201
+{
+    "id": 2,
+    "userId": 2,
+    "itemId": 2,
+    "borrowedAt": "2026-12-13T10:05:33.327Z",
+    "dueAt": "2026-12-20T10:05:33.327Z",
+    "returnedAt": null
+}
+
+### Troisieme pret de Lea (objet 3)
+POST http://localhost:3000/api/v1/items/3/loans
+HTTP 409
+{
+    "error": {
+        "code": "LOAN_LIMIT",
+        "message": "Vous avez d\u00e9j\u00e0 2 pr\u00eats en cours"
+    }
+}
+

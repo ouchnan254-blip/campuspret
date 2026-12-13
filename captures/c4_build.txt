@@ -1,0 +1,12 @@
+transforming...
+✓ 150 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                           0.53 kB │ gzip:   0.34 kB
+dist/assets/index-CHHbarzh.css            2.22 kB │ gzip:   0.87 kB
+dist/assets/ItemDetailPage-DSiU2FLH.js    1.36 kB │ gzip:   0.73 kB
+dist/assets/LoansPage-Bg7Alo4S.js         1.69 kB │ gzip:   0.73 kB
+dist/assets/LoginPage-9RxmH5X3.js         1.74 kB │ gzip:   0.74 kB
+dist/assets/index-BLfHT3pH.js           357.18 kB │ gzip: 111.98 kB
+
+✓ built in 223ms

@@ -1,0 +1,84 @@
+# Tests manuels de l'API CampusPrêt
+# VS Code : extension REST Client (humao.rest-client), puis « Send Request ».
+# Compte seed : mot de passe Campus2026! (admin, lea.martin, yanis.rahmani).
+@base = http://localhost:3000/api/v1
+
+### Santé
+GET {{base}}/health
+
+### Catalogue (public), filtre par catégorie
+GET {{base}}/items?category=LAPTOP&page=1&limit=10
+
+### Détail d'un objet
+GET {{base}}/items/1
+
+### Inscription (rôle STUDENT imposé) : 201 attendu
+POST {{base}}/auth/register
+Content-Type: application/json
+
+{ "email": "nouvel.etudiant@campus.example", "name": "Nouvel Étudiant",
+  "password": "motdepasse1" }
+
+### Connexion de Léa
+# @name loginLea
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "lea.martin@campus.example", "password": "Campus2026!" }
+
+### Connexion de Yanis
+# @name loginYanis
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "yanis.rahmani@campus.example", "password": "Campus2026!" }
+
+### Connexion de l'administrateur
+# @name loginAdmin
+POST {{base}}/auth/login
+Content-Type: application/json
+
+{ "email": "admin@campus.example", "password": "Campus2026!" }
+
+### Ajout d'un objet par un étudiant : 403 attendu
+POST {{base}}/items
+Authorization: Bearer {{loginLea.response.body.accessToken}}
+Content-Type: application/json
+
+{ "name": "Tablette graphique", "category": "LAPTOP" }
+
+### Ajout d'un objet par l'administrateur : 201 attendu
+POST {{base}}/items
+Authorization: Bearer {{loginAdmin.response.body.accessToken}}
+Content-Type: application/json
+
+{ "name": "Tablette graphique", "category": "LAPTOP" }
+
+### Emprunt réussi : 201 attendu
+# @name loanLea
+POST {{base}}/items/1/loans
+Authorization: Bearer {{loginLea.response.body.accessToken}}
+
+### Objet déjà prêté (Yanis demande l'objet 1) : 409 ITEM_UNAVAILABLE
+POST {{base}}/items/1/loans
+Authorization: Bearer {{loginYanis.response.body.accessToken}}
+
+### Deuxième prêt de Léa : 201
+POST {{base}}/items/2/loans
+Authorization: Bearer {{loginLea.response.body.accessToken}}
+
+### Troisième prêt de Léa : 409 LOAN_LIMIT
+POST {{base}}/items/3/loans
+Authorization: Bearer {{loginLea.response.body.accessToken}}
+
+### Mes prêts
+GET {{base}}/me/loans
+Authorization: Bearer {{loginLea.response.body.accessToken}}
+
+### Retour par un autre étudiant (Yanis) : 403 FORBIDDEN
+POST {{base}}/loans/{{loanLea.response.body.id}}/return
+Authorization: Bearer {{loginYanis.response.body.accessToken}}
+
+### Retour par l'emprunteur (Léa) : 200
+POST {{base}}/loans/{{loanLea.response.body.id}}/return
+Authorization: Bearer {{loginLea.response.body.accessToken}}

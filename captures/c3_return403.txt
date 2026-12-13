@@ -1,0 +1,10 @@
+### Retour par un autre etudiant (Yanis)
+POST http://localhost:3000/api/v1/loans/1/return
+HTTP 403
+{
+    "error": {
+        "code": "FORBIDDEN",
+        "message": "Ce pr\u00eat n'est pas le v\u00f4tre"
+    }
+}
+

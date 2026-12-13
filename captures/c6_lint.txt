@@ -1,0 +1,5 @@
+> oxlint --deny-warnings src tests
+
+Found 0 warnings and 0 errors.
+Finished in 4ms on 19 files with 96 rules using 1 threads.
+typecheck: OK

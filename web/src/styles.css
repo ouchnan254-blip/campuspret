@@ -1,0 +1,41 @@
+:root {
+  --c-primaire: #1d4ed8; /* contraste 6,7:1 sur blanc */
+  --c-texte: #111827;
+  --c-fond: #f9fafb;
+  --c-ok: #166534;
+  --c-err: #b91c1c;
+  --espace: 1rem;
+  font-family: system-ui, sans-serif;
+  color: var(--c-texte);
+  background: var(--c-fond);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.skip-link { position: absolute; left: -999px; top: 0; background: #fff; padding: .5rem 1rem; z-index: 10; }
+.skip-link:focus { left: 0; }
+:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; } /* focus toujours visible */
+.site-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: var(--espace); padding: var(--espace); background: var(--c-primaire); color: #fff; }
+.site-header a, .site-header .link { color: #fff; }
+.logo { font-size: 1.4rem; text-decoration: none; }
+.site-header ul { display: flex; gap: var(--espace); list-style: none; margin: 0; padding: 0; align-items: center; }
+.site-header a[aria-current='page'] { text-decoration: underline; text-underline-offset: 4px; }
+main { padding: var(--espace); max-width: 64rem; margin-inline: auto; }
+main:focus { outline: none; }
+.site-footer { padding: var(--espace); text-align: center; color: #374151; }
+.filters { border: 1px solid #9ca3af; border-radius: .5rem; display: flex; flex-wrap: wrap; gap: var(--espace); margin: 0 0 var(--espace); }
+.filters label { display: flex; align-items: center; gap: .35rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: var(--espace); list-style: none; padding: 0; }
+.card { background: #fff; border: 1px solid #d1d5db; border-radius: .5rem; padding: var(--espace); }
+.card h2, .card h3 { margin: .5rem 0; font-size: 1.1rem; }
+.badge { background: #dbeafe; color: #1e3a8a; padding: .15rem .5rem; border-radius: 1rem; font-size: .85rem; }
+.ok { color: var(--c-ok); font-weight: 600; }
+.busy { color: var(--c-err); font-weight: 600; }
+.error { color: var(--c-err); font-weight: 600; }
+button.primary { background: var(--c-primaire); color: #fff; border: 0; border-radius: .4rem; padding: .6rem 1rem; font-size: 1rem; cursor: pointer; }
+button.primary:disabled { background: #4b5563; cursor: not-allowed; }
+button.link { background: none; border: 0; color: var(--c-primaire); text-decoration: underline; cursor: pointer; font-size: 1rem; padding: 0; }
+.form { display: grid; gap: var(--espace); max-width: 24rem; }
+.form label { display: block; font-weight: 600; margin-bottom: .25rem; }
+.form input { width: 100%; padding: .55rem; font-size: 1rem; border: 1px solid #6b7280; border-radius: .35rem; }
+.loans { list-style: none; padding: 0; display: grid; gap: var(--espace); }
